@@ -52,14 +52,6 @@ def internal_error(error):
     return UserView.server_error('Internal server error')
 
 if __name__ == '__main__':
-    print("🚀 Starting CRUD API with MVC structure...")
-    print("📁 Project structure:")
-    print("   ├── app.py (Main application)")
-    print("   ├── config/database.py (Database configuration)")
-    print("   ├── models/user.py (User model)")
-    print("   ├── controllers/user_controller.py (Business logic)")
-    print("   └── views/user_view.py (Response formatting)")
-    print()
     
     Database.init_database()
     

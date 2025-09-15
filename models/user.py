@@ -2,7 +2,6 @@ import pymysql
 from config.database import Database
 
 class User:
-    """User model for database operations"""
     
     def __init__(self, name=None, email=None, age=None, user_id=None):
         self.id = user_id
@@ -11,7 +10,6 @@ class User:
         self.age = age
     
     def save(self):
-        """Save user to database (CREATE)"""
         connection = Database.get_connection()
         if not connection:
             raise Exception("Database connection failed")
@@ -32,7 +30,6 @@ class User:
     
     @staticmethod
     def get_all():
-        """Get all users from database (READ)"""
         connection = Database.get_connection()
         if not connection:
             raise Exception("Database connection failed")
@@ -46,7 +43,6 @@ class User:
     
     @staticmethod
     def get_by_id(user_id):
-        """Get user by ID (READ)"""
         connection = Database.get_connection()
         if not connection:
             raise Exception("Database connection failed")
@@ -60,7 +56,6 @@ class User:
     
     @staticmethod
     def update(user_id, data):
-        """Update user by ID (UPDATE)"""
         connection = Database.get_connection()
         if not connection:
             raise Exception("Database connection failed")
@@ -105,7 +100,6 @@ class User:
     
     @staticmethod
     def delete(user_id):
-        """Delete user by ID (DELETE)"""
         connection = Database.get_connection()
         if not connection:
             raise Exception("Database connection failed")
@@ -126,7 +120,6 @@ class User:
             connection.close()
     
     def to_dict(self):
-        """Convert user object to dictionary"""
         return {
             'id': self.id,
             'name': self.name,

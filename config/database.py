@@ -6,11 +6,9 @@ from dotenv import load_dotenv
 load_dotenv()
 
 class Database:
-    """Database connection manager"""
     
     @staticmethod
     def get_connection():
-        """Create and return a database connection"""
         try:
             connection = pymysql.connect(
                 host=os.getenv('DB_HOST'),
@@ -28,7 +26,6 @@ class Database:
     
     @staticmethod
     def init_database():
-        """Initialize database tables"""
         connection = Database.get_connection()
         if connection:
             try:

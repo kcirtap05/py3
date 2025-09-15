@@ -3,11 +3,9 @@ from models.user import User
 from views.user_view import UserView
 
 class UserController:
-    """Controller for handling user-related requests"""
     
     @staticmethod
     def create_user():
-        """Handle POST /users - Create a new user"""
         try:
             data = request.get_json()
             
@@ -31,7 +29,6 @@ class UserController:
     
     @staticmethod
     def get_all_users():
-        """Handle GET /users - Get all users"""
         try:
             users = User.get_all()
             return UserView.users_list(users)
@@ -41,7 +38,6 @@ class UserController:
     
     @staticmethod
     def get_user(user_id):
-        """Handle GET /users/<id> - Get user by ID"""
         try:
             user = User.get_by_id(user_id)
             
@@ -55,7 +51,6 @@ class UserController:
     
     @staticmethod
     def update_user(user_id):
-        """Handle PUT /users/<id> - Update user"""
         try:
             data = request.get_json()
             
@@ -76,7 +71,6 @@ class UserController:
     
     @staticmethod
     def delete_user(user_id):
-        """Handle DELETE /users/<id> - Delete user"""
         try:
             deleted_user = User.delete(user_id)
             return UserView.user_deleted(deleted_user)
@@ -88,7 +82,6 @@ class UserController:
     
     @staticmethod
     def health_check():
-        """Handle GET /health - API health check"""
         try:
             from config.database import Database
             db_status = 'connected' if Database.get_connection() else 'disconnected'
