@@ -1,32 +1,40 @@
 import pymysql
 from config.database import Database
+from werkzeug.security import generate_password_hash, check_password_hash
 
-class User:
+class User():
     
-    def __init__(self, name=None, email=None, age=None, user_id=None):
+    # def set_password(self, plain_password):
+    #     self.password = generate_password_hash(plain_password)
+
+    # def check_password(self, plain_password):
+        # return check_password_hash(self.password_hash, plain_password)
+
+    def __init__(self, name=None, email=None, age=None, user_id=None, password=None):
         self.id = user_id
+        self.password = password
         self.name = name
         self.email = email
         self.age = age
     
-    def save(self):
-        connection = Database.get_connection()
-        if not connection:
-            raise Exception("Database connection failed")
+    # def save(self):
+    #     connection = Database.get_connection()
+    #     if not connection:
+    #         raise Exception("Database connection failed")
         
-        try:
-            with connection.cursor() as cursor:
-                sql = "INSERT INTO users (name, email, age) VALUES (%s, %s, %s)"
-                cursor.execute(sql, (self.name, self.email, self.age))
-                connection.commit()
-                self.id = cursor.lastrowid
-                return self.get_by_id(self.id)
-        except pymysql.IntegrityError as e:
-            if "Duplicate entry" in str(e):
-                raise Exception("Email already exists")
-            raise Exception(f"Database error: {e}")
-        finally:
-            connection.close()
+    #     try:
+    #         with connection.cursor() as cursor:
+    #             sql = "INSERT INTO users (name, email, age, password) VALUES (%s, %s, %s, %s)"
+    #             cursor.execute(sql, (self.name, self.email, self.age, self.password))
+    #             connection.commit()
+    #             self.id = cursor.lastrowid
+    #             return self.get_by_id(self.id)
+    #     except pymysql.IntegrityError as e:
+    #         if "Duplicate entry" in str(e):
+    #             raise Exception("Email already exists")
+    #         raise Exception(f"Database error: {e}")
+    #     finally:
+    #         connection.close()
     
     @staticmethod
     def get_all():
@@ -80,6 +88,8 @@ class User:
                 if 'age' in data:
                     update_fields.append("age = %s")
                     values.append(data['age'])
+                if 'password' in data:
+                    update_fields.append("password = %s")
                 
                 if not update_fields:
                     raise Exception("No valid fields to update")
@@ -124,5 +134,6 @@ class User:
             'id': self.id,
             'name': self.name,
             'email': self.email,
-            'age': self.age
+            'age': self.age,
+            'password': self.password
         }

@@ -39,6 +39,19 @@ touch requirements.txt
 python3 app.py
 
 
-# 1. instasll required packages of flask
+# 1. install required packages of flask
 
 pip3 install Flask Flask-CORS
+
+
+# authentication 
+
+pip3 install PyJWT Flask-JWT-Extended bcrypt
+generate secret key
+secret_key = secrets.token_hex(16)
+print(secret_key)
+
+# request validation
+
+pip3 install 'pydantic'
+pip3 install 'pydantic[email]'

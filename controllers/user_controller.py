@@ -3,7 +3,30 @@ from models.user import User
 from views.user_view import UserView
 
 class UserController:
-    
+    @staticmethod
+    def register_user():
+        try:
+            data = request.get_json()
+            
+            if not data or not data.get('username') or not data.get('email') or not data.get('password'):
+                return UserView.validation_error('Username, email, and password are required')
+            
+            user = User(
+                name=data['username'],
+                email=data['email'],
+                password=data
+            )
+            user.set_password(data['password'])
+            
+            created_user = user.save()
+            
+            return UserView.user_created(created_user)
+            
+        except Exception as e:
+            if "Email already exists" in str(e):
+                return UserView.conflict_error('Email already exists')
+            return UserView.server_error(str(e))
+
     @staticmethod
     def create_user():
         try:
